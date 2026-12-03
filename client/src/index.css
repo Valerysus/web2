@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-surface-muted text-slate-800 antialiased dark:bg-surface-dark dark:text-slate-200;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  * {
+    @apply border-slate-200/80 dark:border-white/10;
+  }
+
+  ::selection {
+    @apply bg-accent-200 text-accent-900;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-slate-300/70 dark:bg-white/15;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-slate-200/70 bg-white shadow-soft transition-shadow dark:border-white/10 dark:bg-surface-dark-muted;
+  }
+
+  .card-hover {
+    @apply hover:shadow-soft-lg;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition
+      placeholder:text-slate-400 focus:border-accent-400 focus:ring-4 focus:ring-accent-500/10
+      dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:placeholder:text-slate-500;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition
+      focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent-500/20 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent-500 text-white shadow-glow hover:bg-accent-600 active:scale-[0.99];
+  }
+
+  .btn-secondary {
+    @apply btn border border-slate-200 bg-white text-slate-700 hover:bg-slate-50
+      dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10;
+  }
+
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10;
+  }
+
+  .btn-danger {
+    @apply btn bg-rose-500/10 text-rose-600 hover:bg-rose-500/20 dark:text-rose-400;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden rounded-lg bg-slate-200/70 dark:bg-white/10;
+  }
+
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/50 to-transparent dark:via-white/10;
+  }
+
+  .prose-note {
+    @apply text-sm leading-relaxed text-slate-700 dark:text-slate-300;
+  }
+  .prose-note h1 {
+    @apply mb-3 mt-6 text-2xl font-semibold text-slate-900 dark:text-white;
+  }
+  .prose-note h2 {
+    @apply mb-2 mt-5 text-lg font-semibold text-slate-900 dark:text-white;
+  }
+  .prose-note h3 {
+    @apply mb-2 mt-4 text-base font-semibold text-slate-900 dark:text-white;
+  }
+  .prose-note p {
+    @apply mb-3;
+  }
+  .prose-note ul {
+    @apply mb-3 list-disc space-y-1 pl-5;
+  }
+  .prose-note ol {
+    @apply mb-3 list-decimal space-y-1 pl-5;
+  }
+  .prose-note code {
+    @apply rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.85em] text-accent-700 dark:bg-white/10 dark:text-accent-300;
+  }
+  .prose-note pre {
+    @apply mb-3 overflow-x-auto rounded-xl bg-slate-900 p-4 text-xs text-slate-100 dark:bg-black/40;
+  }
+  .prose-note pre code {
+    @apply bg-transparent p-0 text-inherit;
+  }
+  .prose-note blockquote {
+    @apply mb-3 border-l-2 border-accent-400 pl-4 italic text-slate-600 dark:text-slate-400;
+  }
+  .prose-note a {
+    @apply text-accent-600 underline decoration-accent-300 underline-offset-2 dark:text-accent-300;
+  }
+  .prose-note table {
+    @apply mb-3 w-full border-collapse text-left text-xs;
+  }
+  .prose-note th {
+    @apply border-b border-slate-200 pb-2 font-semibold dark:border-white/10;
+  }
+  .prose-note td {
+    @apply border-b border-slate-100 py-2 dark:border-white/5;
+  }
+}
