@@ -4,11 +4,25 @@
 
 ![Стек](https://img.shields.io/badge/React-18-61dafb) ![Стек](https://img.shields.io/badge/TypeScript-strict-3178c6) ![Стек](https://img.shields.io/badge/Express-4-black) ![Стек](https://img.shields.io/badge/Prisma-5-2d3748)
 
+## ▶ Запустити одним кліком
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Valerysus/web2?quickstart=1)
+
+Натисніть кнопку — GitHub створить хмарне середовище, встановить залежності, застосує схему БД, наповнить демо-даними й запустить клієнт та API. Через 1–2 хвилини відкриється вкладка **Balance Hub (UI)** з готовим застосунком.
+
+```
+Пошта:  demo@balancehub.ua
+Пароль: demo12345
+```
+
+> Потрібен безкоштовний акаунт GitHub. Квота Codespaces для особистих акаунтів — 60 годин/місяць.
+
 ---
 
 ## Зміст
 
 - [Можливості](#можливості)
+- [Запустити одним кліком](#-запустити-одним-кліком)
 - [Швидкий старт](#швидкий-старт)
 - [Демо-акаунт](#демо-акаунт)
 - [Архітектура](#архітектура)
@@ -51,7 +65,22 @@
 - Node.js **≥ 20**
 - npm **≥ 10**
 
-### 1. Встановлення
+### Варіант А — GitHub Codespaces (без локального встановлення)
+
+Натисніть кнопку **Open in GitHub Codespaces** вище. Середовище піднімається автоматично:
+`npm install` → `.env` → `db:push` → `db:seed` → `npm run dev`. Порт 5173 відкриється як preview.
+
+Керування в Codespaces:
+
+```bash
+npm run dev        # перезапустити сервери
+npm test           # тести
+tail -f /tmp/balance-hub-dev.log   # лог dev-серверів
+```
+
+### Варіант Б — локально
+
+#### 1. Встановлення
 
 ```bash
 git clone https://github.com/Valerysus/web2.git
@@ -59,7 +88,7 @@ cd web2
 npm install
 ```
 
-### 2. Змінні оточення
+#### 2. Змінні оточення
 
 ```bash
 cp .env.example .env
@@ -67,14 +96,14 @@ cp .env.example .env
 
 За замовчуванням усе налаштовано для локального запуску з SQLite та **без ШІ-ключа** (працюють локальні евристики).
 
-### 3. База даних і демо-дані
+#### 3. База даних і демо-дані
 
 ```bash
 npm run db:push    # створює server/prisma/dev.db за схемою Prisma
 npm run db:seed    # наповнює демо-даними
 ```
 
-### 4. Запуск
+#### 4. Запуск
 
 ```bash
 npm run dev
@@ -85,7 +114,7 @@ npm run dev
 
 Vite проксує `/api` на бекенд, тому CORS-налаштування для розробки не потрібні.
 
-### Продакшн-збірка
+#### Продакшн-збірка
 
 ```bash
 npm run build

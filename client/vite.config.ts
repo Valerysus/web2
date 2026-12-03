@@ -8,7 +8,11 @@ export default defineConfig({
     alias: { '@': path.resolve(__dirname, 'src') },
   },
   server: {
+    // host: true потрібен, щоб dev-сервер був доступний через forwarded port
+    // у GitHub Codespaces та контейнерах.
+    host: true,
     port: 5173,
+    strictPort: true,
     proxy: {
       '/api': {
         target: 'http://localhost:4000',

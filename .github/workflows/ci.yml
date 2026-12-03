@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Типи, тести, збірка
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Встановлення залежностей
+        run: npm ci
+
+      - name: Підготовка .env
+        run: cp .env.example .env
+
+      - name: Генерація Prisma Client
+        run: npx prisma generate --schema server/prisma/schema.prisma
+
+      - name: Перевірка типів
+        run: npm run typecheck
+
+      - name: Unit-тести
+        run: npm test
+
+      - name: Збірка
+        run: npm run build
