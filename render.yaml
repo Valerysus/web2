@@ -1,0 +1,52 @@
+# Blueprint для Render: один клік → постійний публічний URL.
+# https://render.com/deploy?repo=https://github.com/Valerysus/web2
+#
+# Безкоштовний тариф: без постійного диска, тому SQLite скидається при
+# перезапуску інстансу. Це безпечно — `npm run deploy` щоразу застосовує
+# схему й наповнює демо-даними, тож застосунок завжди готовий до показу.
+#
+# Потрібен постійний стан? Змініть plan на starter і додайте disk
+# (див. коментар у кінці файлу).
+
+services:
+  - type: web
+    name: balance-hub
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run deploy
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: file:./dev.db
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: ACCESS_TOKEN_TTL
+        value: 15m
+      - key: REFRESH_TOKEN_TTL_DAYS
+        value: "30"
+      - key: AI_PROVIDER
+        value: local
+      - key: AI_API_KEY
+        value: ""
+      - key: AI_MODEL
+        value: gpt-4o-mini
+      - key: AI_TIMEOUT_MS
+        value: "25000"
+      - key: AI_MAX_RETRIES
+        value: "1"
+
+# ── Постійне збереження даних (опційно) ──────────────────────────────
+# 1. plan: starter
+# 2. DATABASE_URL: file:/var/data/dev.db
+# 3. disk:
+#      name: balance-hub-data
+#      mountPath: /var/data
+#      sizeGB: 1

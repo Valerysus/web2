@@ -29,9 +29,22 @@ export function createApp() {
   const app = express();
 
   app.set('trust proxy', 1);
+
+  // У продакшні клієнт і API на одному origin, тому CORS потрібен лише
+  // для окремих джерел (локальна розробка, кастомний домен).
+  const allowedOrigins = env.CLIENT_ORIGIN.split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
   app.use(
     cors({
-      origin: env.CLIENT_ORIGIN.split(',').map((origin) => origin.trim()),
+      origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+          callback(null, true);
+          return;
+        }
+        callback(null, false);
+      },
       credentials: true,
     }),
   );

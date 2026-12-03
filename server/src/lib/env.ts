@@ -16,7 +16,11 @@ const envSchema = z.object({
   ACCESS_TOKEN_TTL: z.string().default('15m'),
   REFRESH_TOKEN_TTL_DAYS: z.coerce.number().int().positive().default(30),
   PORT: z.coerce.number().int().positive().default(4000),
-  CLIENT_ORIGIN: z.string().default('http://localhost:5173'),
+  // Render надає публічний URL у RENDER_EXTERNAL_URL — використовуємо його,
+  // щоб CORS працював без ручного налаштування після деплою.
+  CLIENT_ORIGIN: z
+    .string()
+    .default(process.env.RENDER_EXTERNAL_URL ?? 'http://localhost:5173'),
   UPLOAD_DIR: z.string().default('./uploads'),
   AI_PROVIDER: z.enum(['local', 'openai']).default('local'),
   AI_API_KEY: z.string().default(''),
